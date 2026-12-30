@@ -134,3 +134,8 @@ body::after{background:rgba(56,189,248,0.09) !important}
   .panel,.hero-bento,.dash-hero,.plan-step{min-width:0 !important;max-width:100% !important}
   .plan-save{text-align:left !important;width:100% !important}
 }
+/* NO_LAG */
+@media(max-width:860px){
+  .panel,.hero-bento,.topbar,.seg-wrap{backdrop-filter:none !important;-webkit-backdrop-filter:none !important;background:rgba(19,23,36,0.95) !important}
+  body::before,body::after{display:none !important}
+}
