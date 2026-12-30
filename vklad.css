@@ -128,3 +128,9 @@ body::after{background:rgba(56,189,248,0.09) !important}
   .res-mega{font-size:38px !important}
   .btn-bank,.btn-cta,.btn-sec{width:100%;text-align:center}
 }
+/* FORCE_1COL */
+@media(max-width:860px){
+  .calc-grid,.hero-bento,.plan-step,.ba-box{grid-template-columns:1fr !important}
+  .panel,.hero-bento,.dash-hero,.plan-step{min-width:0 !important;max-width:100% !important}
+  .plan-save{text-align:left !important;width:100% !important}
+}
