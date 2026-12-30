@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Налог на вклады в 2027 году: калькулятор, лимит 160 000 ₽ и шкала 13–22% — ВкладНалог</title>
+  <meta name="description" content="Интерактивный калькулятор налога на проценты по вкладам за 2025, 2026 и 2027 годы. Расчёт лимита ЦБ, шкалы 13–22%, сравнение До/После и пошаговый план экономии.">
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vklad.css?v=7">
+  <link rel="canonical" href="https://vkladnalog.ru/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "ВкладНалог — Калькулятор налога на вклады 2027", "url": "https://vkladnalog.ru/", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "RUB"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Суммируются ли вклады в разных банках?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Все банки передают данные в ФНС до 1 февраля следующего года. Необлагаемый лимит (160 000 ₽ в 2026–2027 гг.) применяется один раз к общей сумме процентов по всем счетам."}}, {"@type": "Question", "name": "Облагаются ли налогом накопительные счета и процент на остаток?", "acceptedAnswer": {"@type": "Answer", "text": "Да, если ставка превышала 1% годовых. Исключение по п. 1 ст. 214.2 НК РФ — счета эскроу и рублёвые счета со ставкой до 1% годовых весь год."}}]}]}</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="index.html">ВкладНалог <span>2026–2027</span></a>
+    <nav class="nav">
+      <a class="act" href="index.html">Калькулятор</a>
+      <a href="nalog-s-1-milliona-vklada.html">С 1–5 млн ₽</a>
+      <a href="kak-umenshit-nalog-na-vklady-iis-3.html">Вычет ИИС-3</a>
+      <a href="nalog-na-vklady-dlya-pensionerov.html">Пенсионерам</a>
+      <a href="nalog-na-vklady-2027-shkala-22.html">Реформа 2027</a>
+    </nav>
+  </header>
+
+  <section class="hero-bento">
+    <div>
+      <div class="status-pill"><span class="status-dot"></span>Проверено 30.12.2026 · ст. 214.2 НК РФ</div>
+      <h1 class="hero-h1">Налог на вклады в 2027 году</h1>
+      <p class="hero-lead" style="margin-bottom:0">Рассчитайте НДФЛ с процентов с учётом новой прогрессивной шкалы 13–22% и получите пошаговый план законной экономии.</p>
+    </div>
+    <div class="hero-stats">
+      <div class="h-stat"><span>Лимит 2027</span><b>160 000 ₽</b></div>
+      <div class="h-stat"><span>Ключевая ЦБ *</span><b>16% макс.</b></div>
+      <div class="h-stat"><span>Шкала НДФЛ</span><b>13–22%</b></div>
+    </div>
+  </section>
+
+  <section class="calc-grid">
+    <div class="panel">
+      <div class="sec-t">1. Конструктор вашего дохода</div>
+      <div class="yr-tabs">
+        <button type="button" class="yr-btn" data-yr="2025">2025 год<small>Лимит 210 000 ₽</small></button>
+        <button type="button" class="yr-btn" data-yr="2026">2026 год<small>Лимит 160 000 ₽</small></button>
+        <button type="button" class="yr-btn on" data-yr="2027">2027 год<small>Шкала 13–22%</small></button>
+      </div>
+
+      <div class="fld">
+        <label>Способ расчёта</label>
+        <select id="modeSel">
+          <option value="interest" selected>По сумме процентов за год (₽)</option>
+          <option value="deposit">По сумме вклада, ставке и сроку</option>
+        </select>
+      </div>
+
+      <div id="boxInterest">
+        <div class="fld">
+          <label><span>Сумма полученных процентов за год, ₽</span></label>
+          <input id="inpInterest" type="number" value="300000" min="0"  step="5000">
+          <input id="rngInterest" class="range-slider" type="range" value="300000" min="0" max="15000000" step="10000">
+          <div class="range-scale"><span>0 ₽</span><span>3 млн</span><span>8 млн</span><span>15 млн ₽</span></div>
+        </div>
+        <div class="scen-tiles">
+          <button type="button" class="scen-tile" data-val="150000"><b>150 тыс. ₽</b><span>Без налога (вклад 1 млн)</span></button>
+          <button type="button" class="scen-tile on" data-val="300000"><b>300 тыс. ₽</b><span>Вклад ~2 млн под 15%</span></button>
+          <button type="button" class="scen-tile" data-val="600000"><b>600 тыс. ₽</b><span>Вклад ~4 млн под 15%</span></button>
+        </div>
+      </div>
+
+      <div id="boxDeposit" style="display:none">
+        <div class="fld"><label>Сумма вклада, ₽</label><input id="inpDeposit" type="number" value="2000000" min="10000" step="50000"><input id="rngDeposit" class="range-slider" type="range" value="2000000" min="100000" max="30000000" step="100000"><div class="range-scale"><span>100 тыс.</span><span>5 млн</span><span>15 млн</span><span>30 млн ₽</span></div></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div class="fld"><label>Ставка, % годовых</label><input id="inpRate" type="number" value="15" min="1" max="35" step="0.5"></div>
+          <div class="fld"><label>Срок, мес.</label><input id="inpTerm" type="number" value="12" min="1" max="60"></div>
+        </div>
+        <div class="fld"><label>Выплата процентов</label><select id="inpPayout"><option value="monthly">Ежемесячно / капитализация</option><option value="end">В конце срока вклада</option></select></div>
+      </div>
+
+      <div id="salWrap" style="display:block;margin-top:14px"><div class="fld"><label><span>Зарплата и прочий доход за год, ₽ <small style="color:var(--dim);font-weight:400">(влияет на ставку свыше 2,4 млн)</small></span></label><input id="inpSalary" type="number" value="1200000" min="0" step="100000"><input id="rngSalary" class="range-slider" type="range" value="1200000" min="0" max="10000000" step="100000"><div class="range-scale"><span>0 ₽</span><span>2,4 млн (порог 15%)</span><span>6 млн</span><span>10 млн ₽</span></div></div></div>
+    </div>
+
+    <div class="panel">
+      <div class="sec-t">2. Дашборд расчёта и экономии</div>
+      <div class="dash-hero">
+      <div class="res-top">
+        <div>
+          <div style="font-size:12px;color:#93C5FD;font-weight:700;margin-bottom:4px">НАЛОГ К УПЛАТЕ</div>
+          <div class="res-mega mono" id="resTax">18 200 ₽</div>
+        </div>
+        <div style="text-align:right"><span style="background:var(--accent-bg);color:var(--accent);font-size:12px;font-weight:700;padding:5px 10px;border-radius:8px;display:inline-block;margin-bottom:6px">ст. 214.2 НК РФ</span><div id="sparkCap" style="font-size:10.5px;color:var(--accent);font-weight:700;margin-bottom:2px">18 200 ₽ → 0 ₽ с ИИС-3</div><svg id="taxSpark" width="118" height="36" viewBox="0 0 118 36" style="display:block"><defs><linearGradient id="spG" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#2DD4BF"/></linearGradient></defs><path id="sparkLine" d="M4,8 C42,8 72,30 114,30" fill="none" stroke="url(#spG)" stroke-width="3" stroke-linecap="round"/><circle cx="4" cy="8" r="3.5" fill="#38BDF8"/><circle id="sparkEnd" cx="114" cy="30" r="4" fill="#2DD4BF"/></svg></div>
+      </div>
+      <div style="font-size:13px;color:#CBD5E1;margin-bottom:14px" id="resSub"></div>
+
+      <div class="seg-wrap">
+        <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:#93C5FD"><span>КАК ДЕЛЯТСЯ ВАШИ ПРОЦЕНТЫ</span><span>ЛИМИТ → БАЗА → НАЛОГ</span></div>
+        <div class="seg-bar">
+          <div class="seg-lim" id="segLim" style="width:53%"></div>
+          <div class="seg-net" id="segNet" style="width:41%"></div>
+          <div class="seg-tax" id="segTax" style="width:6%"></div>
+        </div>
+        <div class="seg-leg">
+          <span><i class="dot" style="background:#10B981"></i>Лимит: <b class="mono" id="legLim">160 000 ₽</b></span>
+          <span><i class="dot" style="background:#F59E0B"></i>Облагается: <b class="mono" id="legBase">140 000 ₽</b></span>
+          <span><i class="dot" style="background:#64748B"></i>На руки: <b class="mono" id="legNet">281 800 ₽</b></span>
+        </div>
+      </div>
+
+      <div class="ba-box">
+        <div class="ba-card"><span>Если оставить как есть</span><b id="baBefore">18 200 ₽ налога</b></div>
+        <div class="ba-card good"><span>С учётом вычета ИИС-3</span><b id="baAfter" style="color:var(--accent)">0 ₽ (перекрыто)</b></div>
+      </div>
+
+      </div>
+
+      <div class="trap-box" id="trapBox" style="display:none"></div>
+      <div class="sec-t">План действий: как платить меньше</div>
+      <div class="plan-list" id="adviceList"></div>
+    </div>
+  </section>
+
+  <section class="panel" style="margin-bottom:20px">
+    <div class="sec-t">Сравнение правил по годам (выделен выбранный год)</div>
+    <div style="overflow-x:auto">
+      <table class="tbl">
+        <thead><tr><th>Год дохода</th><th>Макс. ставка ЦБ</th><th>Необлагаемый лимит</th><th>Ставка НДФЛ</th><th>Срок уплаты</th></tr></thead>
+        <tbody>
+          <tr id="rowYr2025"><td><b>2025 год</b></td><td class="mono">21%</td><td><span class="yr-badge-g mono">210 000 ₽</span></td><td>13% (15% свыше 2,4 млн ₽)</td><td>До 1 декабря 2026 г.</td></tr>
+          <tr id="rowYr2026"><td><b>2026 год</b></td><td class="mono">16%</td><td><span class="yr-badge-y mono">160 000 ₽</span></td><td>13% (15% свыше 2,4 млн ₽)</td><td>До 1 декабря 2027 г.</td></tr>
+          <tr id="rowYr2027" class="yr-act"><td><b>2027 год</b></td><td class="mono">16% (прогноз *)</td><td><span class="yr-badge-r mono">160 000 ₽ (новая шкала)</span></td><td>13%–22% (в общей базе доходов)</td><td>13% удержит банк, остаток до 1 дек. 2028</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:12px;color:var(--dim);margin:10px 0 0">* Для 2027 года указан прогноз на базе ставки конца 2026 года — точный лимит определяется по максимальной ключевой ставке ЦБ на 1-е число каждого месяца 2027 года.</p>
+  </section>
+
+  <section class="panel">
+    <div class="sec-t">Частые вопросы и подводные камни (FAQ)</div>
+    <div class="faq-item"><p class="faq-q">Суммируются ли вклады в разных банках?</p><p class="faq-a">Да. Все банки передают данные в ФНС до 1 февраля следующего года. Необлагаемый лимит (160 000 ₽ в 2026 году) применяется один раз к общей сумме процентов по всем вашим вкладам и накопительным счетам.</p></div>
+    <div class="faq-item"><p class="faq-q">Облагаются ли налогом накопительные счета и процент на остаток по карте?</p><p class="faq-a">Да, если ставка по счёту превышала 1% годовых хотя бы один день в году. Не учитываются в налоговой базе проценты по счетам эскроу, а также по рублёвым вкладам (остаткам на счетах), ставка по которым в течение всего года не превышала 1% годовых (п. 1 ст. 214.2 НК РФ).</p></div>
+    <div class="faq-item"><p class="faq-q">Можно ли уменьшить налог, если открыть вклад на супруга?</p><p class="faq-a">Да. Лимит закреплён за каждым ИНН отдельно и не передаётся. Если у супруга есть свои вклады и он сам получает проценты, у него действует свой необлагаемый лимит 160 000 ₽ — суммарно семья может получить до 320 000 ₽ процентов без налога.</p></div>
+    <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn-sec" href="nalog-na-nakopitelnyy-schet.html">Накопительные счета и карты →</a>
+      <a class="btn-sec" href="kogda-platit-nalog-na-vklady.html">Сроки уплаты и штрафы →</a>
+      <a class="btn-sec" href="about.html">Методология и НК РФ →</a>
+    </div>
+  </section>
+
+  <footer class="ftr">
+    <span>ВкладНалог · Справочно-расчётный сервис по ст. 214.2 НК РФ. Проверено вручную редакцией 30.12.2026.</span>
+    <span>Связь: <a href="mailto:ainavigator14@gmail.com">ainavigator14@gmail.com</a> · <a href="about.html">Методология и источники</a></span>
+  </footer>
+</div>
+<script src="vklad.js?v=11"></script>
+</body>
+</html>
