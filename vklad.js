@@ -101,8 +101,8 @@ function renderCalc() {
       <div class="plan-save"><small>При вкладах супруга</small><b>до ${fmt(spouseSave)}</b></div>
     </div>
     <div class="plan-step">
-      <div><div class="plan-num">Шаг 3 · Пенсионерам</div><div class="plan-title">Социальный вычет на лечение и ДМС</div><p class="plan-desc">Неработающий пенсионер без облагаемого НДФЛ дохода оформляет вычет на лечение и лекарства через работающего супруга/детей. При включении процентов в общую базу НДФЛ появляется право заявить вычет напрямую в пределах уплаченного налога.</p><a class="btn-sec" href="nalog-na-vklady-dlya-pensionerov.html">Инструкция для пенсионеров →</a></div>
-      <div class="plan-save"><small>Вычет</small><b>до 13%</b></div>
+      <div><div class="plan-num">Шаг 3 · Пенсионерам</div><div class="plan-title">Социальный вычет на лечение и ДМС</div><p class="plan-desc">Неработающий пенсионер без облагаемого НДФЛ дохода оформляет вычет на лечение и лекарства через работающего супруга/детей. При включении процентов в общую базу НДФЛ появляется право заявить вычет напрямую в пределах уплаченного налога.</p><a class="btn-bank" href="nalog-na-vklady-dlya-pensionerov.html">Инструкция для пенсионеров →</a></div>
+      <div class="plan-save"><small>Возврат на лечение</small><b>до ${fmt(res.tax)}</b></div>
     </div>`;
 }
 
