@@ -140,7 +140,7 @@ ym(116387275,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
         </tbody>
       </table>
     </div>
-    <p style="font-size:12px;color:var(--dim);margin:10px 0 0">* Для 2027 года указан прогноз на базе ставки конца 2026 года — точный лимит определяется по максимальной ключевой ставке ЦБ на 1-е число каждого месяца 2027 года.</p>
+    <p style="font-size:12px;color:var(--dim);margin:10px 0 0">* На 1 января 2027 года ключевая ставка ЦБ РФ составляет 16% (минимальный необлагаемый лимит — 160 000 ₽). Итоговый лимит за 2027 год определится по максимальной ставке ЦБ на 1-е число каждого месяца года.</p>
   </section>
 
   <section class="panel">
@@ -162,5 +162,6 @@ ym(116387275,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
 </div>
 <script src="vklad.js?v=14"></script>
 <script id="mail-obf">(function(){var u=atob("YWluYXZpZ2F0b3IxNA=="),d=atob("Z21haWwuY29t"),m=u+"@"+d;document.querySelectorAll(".js-mail").forEach(function(el){var a=document.createElement("a");a.href="mai"+"lto:"+m;a.textContent=m;a.style.cssText="color:inherit;text-decoration:underline";el.replaceWith(a);});})();</script>
+<script id="dyn-cta-vk">(function(){function u(){var s=document.getElementById("inSum")||document.querySelector('input[type="number"]');var v=s?+s.value:2000000;if(v>0){var fmt=Math.round(v).toLocaleString("ru-RU")+" ₽";document.querySelectorAll('a[href*="/go/"]').forEach(function(a){if(a.textContent.indexOf("Вклад")!==-1||a.textContent.indexOf("Счёт")!==-1||a.textContent.indexOf("Оформить")!==-1||a.textContent.indexOf("Открыть")!==-1){if(!a.dataset.orig)a.dataset.orig=a.textContent.trim();a.textContent=a.dataset.orig.replace(/→.*/,"").trim()+" ("+fmt+") →";}});}}setInterval(u,600);window.addEventListener("load",u);})();</script>
 </body>
 </html>
